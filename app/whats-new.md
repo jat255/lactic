@@ -10,6 +10,7 @@ Write for riders: what they can now do or what works better, one short line each
 - Export a ride with an optional Garmin device identity for Garmin Connect.
 - Ride a virtual road from a course file, saved event or generated hills, with ERG targets during a workout or grade resistance on a free ride. Choose to stop, loop or reverse at the end.
 - Distance on rides you ride in Lactic now shows as virtual, and stays out of Apple Health.
+- Connect Garmin Connect in Settings → Connections and rides you record upload there on their own, named after the workout instead of Garmin's default "Indoor Ride". You can upload them as your Garmin device, and send earlier rides from their ride page. It uses the same sign-in as Garmin's own app, so Garmin may break it.
 
 ## 0.3.12
 
