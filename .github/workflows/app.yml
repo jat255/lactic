@@ -80,6 +80,8 @@ jobs:
           elif [ "$GITHUB_REF" = refs/heads/main ] && ! gh release view "v$version" >/dev/null 2>&1; then
             channel=release
           fi
+          # Test build: the regular Lactic app (its own data and settings), published nowhere.
+          channel=lactic
           # Previews count up with the run, so an installed Preview sees each newer one as an update.
           if [ "$channel" != release ]; then version="$version-$channel.$GITHUB_RUN_NUMBER"; fi
           echo "channel=$channel" >> "$GITHUB_OUTPUT"
@@ -136,30 +138,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
-            name: Lactic-macOS
-            bundles: app,dmg
-            # One app for both kinds of Mac (Apple silicon only on pull requests, see above).
-            target: ${{ github.event_name == 'pull_request' && 'aarch64-apple-darwin' || 'universal-apple-darwin' }}
-            rust-targets: ${{ github.event_name == 'pull_request' && 'aarch64-apple-darwin' || 'aarch64-apple-darwin,x86_64-apple-darwin' }}
-            files: |
-              app/src-tauri/target/*-apple-darwin/release/bundle/dmg/*.dmg
-              app/src-tauri/target/*-apple-darwin/release/bundle/macos/*.app.tar.gz
-              app/src-tauri/target/*-apple-darwin/release/bundle/macos/*.app.tar.gz.sig
           - os: windows-latest
             name: Lactic-Windows
             bundles: nsis
             files: |
               app/src-tauri/target/release/bundle/nsis/*.exe
               app/src-tauri/target/release/bundle/nsis/*.exe.sig
-          - os: ubuntu-22.04
-            name: Lactic-Linux
-            bundles: appimage,deb
-            files: |
-              app/src-tauri/target/release/bundle/appimage/*.AppImage
-              app/src-tauri/target/release/bundle/appimage/*.AppImage.sig
-              app/src-tauri/target/release/bundle/deb/*.deb
-              app/src-tauri/target/release/bundle/deb/*.deb.sig
     runs-on: ${{ matrix.os }}
     env:
       # The signing secrets themselves are only handed to the steps that sign (after everything is
